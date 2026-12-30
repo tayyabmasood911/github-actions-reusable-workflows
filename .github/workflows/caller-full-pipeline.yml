@@ -20,7 +20,8 @@ jobs:
     uses: ./.github/workflows/test.yml
     with:
       language: "python"
-      coverage-threshold: 50
+      working-directory: "examples/sample-caller"
+      coverage-threshold: 70
 
   call-docker:
     name: Invoke Reusable Docker Workflow
@@ -40,4 +41,5 @@ jobs:
     uses: ./.github/workflows/terraform.yml
     with:
       terraform-version: "1.7.5"
+      working-directory: "examples/sample-caller"
       auto-apply: false
