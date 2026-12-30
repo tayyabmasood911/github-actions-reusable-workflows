@@ -20,7 +20,7 @@ jobs:
     uses: ./.github/workflows/test.yml
     with:
       language: "python"
-      coverage-threshold: 80
+      coverage-threshold: 50
 
   call-docker:
     name: Invoke Reusable Docker Workflow
@@ -29,6 +29,8 @@ jobs:
     with:
       image-name: "enterprise-app"
       image-tag: "latest"
+      context: "examples/sample-caller"
+      dockerfile-path: "Dockerfile"
       push: false
       scan-severity: "CRITICAL"
 

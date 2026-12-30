@@ -13,6 +13,11 @@ on:
         required: false
         type: string
         default: "latest"
+      context:
+        description: "Docker build context directory"
+        required: false
+        type: string
+        default: "."
       dockerfile-path:
         description: "Path to Dockerfile"
         required: false
@@ -64,15 +69,15 @@ jobs:
       - name: Build Container Image
         uses: docker/build-push-action@v5
         with:
-          context: .
-          file: ${{ inputs.dockerfile-path }}
+          context: ${{ inputs.context }}
+          file: ${{ inputs.context }}/${{ inputs.dockerfile-path }}
           load: true
           tags: ${{ inputs.image-name }}:${{ inputs.image-tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Scan Image for Vulnerabilities (Trivy)
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ inputs.image-name }}:${{ inputs.image-tag }}
           format: "table"
@@ -83,7 +88,7 @@ jobs:
         if: ${{ inputs.push }}
         uses: docker/build-push-action@v5
         with:
-          context: .
-          file: ${{ inputs.dockerfile-path }}
+          context: ${{ inputs.context }}
+          file: ${{ inputs.context }}/${{ inputs.dockerfile-path }}
           push: true
           tags: ${{ inputs.registry }}/${{ inputs.image-name }}:${{ inputs.image-tag }}

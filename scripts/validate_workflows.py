@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 GitHub Actions Reusable Workflows Schema Validator
 Verifies workflow syntax, on.workflow_call configurations, inputs, outputs, and job dependencies.
@@ -6,6 +5,7 @@ Verifies workflow syntax, on.workflow_call configurations, inputs, outputs, and 
 
 import os
 import sys
+
 import yaml
 
 WORKFLOWS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".github", "workflows"))
@@ -16,7 +16,7 @@ def validate_workflow_file(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
         try:
             data = yaml.safe_load(f)
-        except Exception as e:
+        except yaml.YAMLError as e:
             print(f"  [FAIL] YAML parsing error in {filepath}: {e}", file=sys.stderr)
             return False
 
@@ -55,7 +55,7 @@ def main():
     found_workflows = set()
 
     for f in os.listdir(WORKFLOWS_DIR):
-        if f.endswith(".yml") or f.endswith(".yaml"):
+        if f.endswith((".yml", ".yaml")):
             found_workflows.add(f)
             fp = os.path.join(WORKFLOWS_DIR, f)
             if not validate_workflow_file(fp):
