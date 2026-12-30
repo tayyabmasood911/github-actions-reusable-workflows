@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-workflow__call-blueviolet.svg)](https://docs.github.com/en/actions/sharing-automations/reusing-workflows)
 
-A centralized repository of enterprise-grade reusable GitHub Actions CI/CD workflows implementing DRY principles across code quality, testing, multi-architecture Docker container building, and Terraform infrastructure management.
+A centralized repository of reusable GitHub Actions CI/CD workflows implementing DRY principles across code quality, testing, multi-architecture Docker container building, and Terraform infrastructure management.
 
 ---
 
@@ -29,6 +29,8 @@ Consumer repositories invoke centralized, parameter-driven workflows via GitHub'
 ---
 
 ## Consumer Usage Examples
+
+See [`examples/sample-caller/`](examples/sample-caller/) for a runnable minimal project (including `.github/workflows/ci.yml`, `app.py`, `test_app.py`, and `Dockerfile`) demonstrating how to invoke these workflows.
 
 ### 1. Ingesting Reusable Lint & Test Workflows
 In any calling repository, create `.github/workflows/ci.yml`:

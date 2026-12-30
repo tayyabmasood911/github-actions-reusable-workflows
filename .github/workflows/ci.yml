@@ -13,7 +13,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate YAML Syntax & Workflow Schemas
+      - name: Install Validation Dependencies
+        run: pip install pyyaml pytest
+      - name: Check Python & Shell Syntax
         run: |
-          python3 scripts/validate_workflows.py
-          python3 -m unittest discover -s tests -p "test_*.py"
+          python3 -m py_compile scripts/validate_workflows.py tests/test_validation.py examples/sample-caller/app.py examples/sample-caller/test_app.py
+          bash -n scripts/healthcheck.sh
+      - name: Validate YAML Syntax & Workflow Schemas
+        run: python3 scripts/validate_workflows.py
+      - name: Run Unit Tests & Sample Caller Tests
+        run: |
+          python3 -m pytest -v tests/
+          python3 -m pytest -v examples/sample-caller/
+      - name: Validate Sample Caller Workflow YAML
+        run: |
+          python3 -c "import yaml; data = yaml.safe_load(open('examples/sample-caller/.github/workflows/ci.yml')); assert 'jobs' in data"

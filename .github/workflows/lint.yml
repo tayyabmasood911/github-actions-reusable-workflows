@@ -51,9 +51,9 @@ jobs:
       - name: Execute Python Linters (flake8 & ruff)
         if: ${{ inputs.language == 'python' || inputs.language == 'multi' }}
         run: |
-          pip install flake8 ruff || true
-          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics || true
-          ruff check . || true
+          pip install flake8 ruff
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+          ruff check .
 
       # Node.js Linting
       - name: Set up Node.js
@@ -81,6 +81,6 @@ jobs:
         if: ${{ inputs.language == 'go' || inputs.language == 'multi' }}
         run: |
           if [ -f "go.mod" ]; then
-            go vet ./... || true
-            test -z "$(gofmt -l .)" || echo "Code is not formatted with gofmt"
+            go vet ./...
+            test -z "$(gofmt -l .)"
           fi

@@ -1,0 +1,35 @@
+name: Sample Caller CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Code Linting
+    uses: tayyabmasood911/github-actions-reusable-workflows/.github/workflows/lint.yml@main
+    with:
+      language: "python"
+      python-version: "3.12"
+      working-directory: "."
+
+  test:
+    name: Unit Testing
+    needs: lint
+    uses: tayyabmasood911/github-actions-reusable-workflows/.github/workflows/test.yml@main
+    with:
+      language: "python"
+      coverage-threshold: 80
+      working-directory: "."
+
+  docker-build:
+    name: Container Build & Scan
+    needs: test
+    uses: tayyabmasood911/github-actions-reusable-workflows/.github/workflows/docker.yml@main
+    with:
+      image-name: "example-org/sample-caller"
+      image-tag: ${{ github.sha }}
+      dockerfile-path: "Dockerfile"
+      push: false
+      scan-severity: "CRITICAL,HIGH"
